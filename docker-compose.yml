@@ -413,3 +413,20 @@ services:
     security_opt:
       - no-new-privileges:true
     network_mode: none
+  ###########################################################################
+  ##  Docker Compose File:  Homarr (Homarr.Dev)
+  ##  Function:             Dashboard
+  ##  Documentation:        https://github.com/ajnart/homarr
+  ##                        https://homarr.dev/docs
+  ###########################################################################
+  homarr:
+    container_name: homarr
+    image: ghcr.io/homarr-labs/homarr:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # Optional, only if you want docker integration
+      - ${FOLDER_FOR_CONFIGS:?err}/homarr:/appdata
+    environment:
+      - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_KEY}
+    ports:
+      - "${WEBUI_PORT_HOMARR:?err}:7575"
